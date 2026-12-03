@@ -1,8 +1,10 @@
 # ShotIQ · Expected goals de LaLiga con informes de scouting por IA
 
-![CI](https://github.com/carlosagustii/ShotIQ/actions/workflows/ci.yml/badge.svg)
+Depliegue en render: 
+- Dashboard: https://shotiq-dashboard.onrender.com
+- API: https://shotiq-dashboard.onrender.com
 
-Proyecto de la asignatura *Desarrollo de Soluciones de IA* (máster, curso 2026-27).
+![CI](https://github.com/carlosagustii/ShotIQ/actions/workflows/ci.yml/badge.svg)
 
 A partir de los tiros de LaLiga (temporadas 2019-20 y 2020-21) se construye un pipeline que:
 
