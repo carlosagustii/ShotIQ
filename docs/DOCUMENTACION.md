@@ -1,10 +1,8 @@
-# ShotIQ · Expected goals de LaLiga con informes de scouting por IA
+# ShotIQ · Documentación completa
 
-Depliegue en render: 
-- Dashboard: https://shotiq-dashboard.onrender.com
-- API: https://shotiq-dashboard.onrender.com
+Guía detallada del proyecto: datos, pipeline, modelo, IA generativa, API, dashboard, monitorización y despliegue. Para la visión general y el arranque rápido, ver el [README](../README.md); para el diseño y las decisiones, [`ARQUITECTURA.md`](ARQUITECTURA.md).
 
-![CI](https://github.com/carlosagustii/ShotIQ/actions/workflows/ci.yml/badge.svg)
+**Demo en vivo:** [dashboard](https://shotiq-dashboard.onrender.com) · [API (`/docs`)](https://shotiq-api.onrender.com/docs)
 
 A partir de los tiros de LaLiga (temporadas 2019-20 y 2020-21) se construye un pipeline que:
 
@@ -20,7 +18,7 @@ A partir de los tiros de LaLiga (temporadas 2019-20 y 2020-21) se construye un p
 | **Proyecto II** | ingesta, features, entrenamiento, evaluación, scoring, métricas por jugador, IA generativa | `v0.2.0` |
 | **Proyecto III** | API FastAPI + dashboard Streamlit + Docker + Render (amplía este mismo repo) | `v1.0.0-rc` / `v1.0.0` |
 
-El diseño completo (diagramas, decisiones y limitaciones) está en [`docs/ARQUITECTURA.md`](docs/ARQUITECTURA.md).
+El diseño completo (diagramas, decisiones y limitaciones) está en [`ARQUITECTURA.md`](ARQUITECTURA.md).
 
 ---
 
@@ -143,7 +141,7 @@ Solo variables que **describen el tiro**, nunca a quién tira (así goles − xG
 | `situation`, `shot_type` | one-hot |
 | `last_action` | vacíos → `"None"`; one-hot agrupando las categorías raras |
 
-Las coordenadas se convierten a metros sobre un campo de 105 × 68 m (fórmulas en `docs/ARQUITECTURA.md`). La geometría, el preprocesado y el modelo van en **un único `Pipeline`** de scikit-learn, guardado con joblib.
+Las coordenadas se convierten a metros sobre un campo de 105 × 68 m (fórmulas en [`ARQUITECTURA.md`](ARQUITECTURA.md)). La geometría, el preprocesado y el modelo van en **un único `Pipeline`** de scikit-learn, guardado con joblib.
 
 ### 3. Entrenamiento y evaluación
 
@@ -172,7 +170,7 @@ Con 8.000 tiros y features ya muy informativas (distancia y ángulo), el modelo 
 
 El modelo mejora mucho al baseline y se queda cerca de Understat, que usa información que este dataset no tiene. La suma de xG del modelo queda más cerca de los goles reales que la de Understat.
 
-![Curva de calibración](reports/calibration.png)
+![Curva de calibración](../reports/calibration.png)
 
 ### 4. Scoring y métricas por jugador
 
@@ -401,7 +399,7 @@ Render, con dos Web Services Docker definidos en `render.yaml`:
 4. **Smoke:**
 
    ```bash
-   scripts/smoke_test.sh https://<shotiq-api>.onrender.com
+   scripts/smoke_test.sh https://shotiq-api.onrender.com
    ```
 
    Con `SMOKE_ANALYZE=1` delante, también prueba `/analyze` (gasta una llamada al LLM).
@@ -411,12 +409,16 @@ Pasos en Render: *New → Blueprint →* elegir este repo, rellenar `NVIDIA_API_
 
 | Servicio | URL |
 |---|---|
-| API (`shotiq-api`) | `<pendiente>` |
-| Dashboard (`shotiq-dashboard`) | `<pendiente>` |
+| API (`shotiq-api`) | https://shotiq-api.onrender.com · documentación interactiva en [`/docs`](https://shotiq-api.onrender.com/docs) |
+| Dashboard (`shotiq-dashboard`) | https://shotiq-dashboard.onrender.com |
 
 El plan gratuito de Render se duerme tras ~15 min sin uso y tarda ~1 min en despertar: abre las URLs unos minutos antes de usarlas.
 
 ---
+
+## Uso de IA en el desarrollo
+
+Ver [`AI_USAGE.md`](../AI_USAGE.md).
 
 ## Fuente
 

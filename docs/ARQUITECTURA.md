@@ -234,13 +234,7 @@ El dashboard solo conoce `API_URL`. Nunca importa `football_shots` ni lee `data/
 | II | `scikit-learn`, `matplotlib`, `python-dotenv`, `joblib`, `openai` (cliente de NVIDIA NIM) |
 | III | `fastapi`, `uvicorn[standard]`, `streamlit`, `requests`; `httpx` en el grupo dev (lo usa `TestClient`) |
 
-`requirements.txt` se genera en cada entrega con:
-
-```bash
-uv export --format requirements-txt --no-hashes -o requirements.txt
-```
-
-Por defecto `uv export` incluye el grupo dev (pytest). Si solo se quieren las dependencias de producción, se añade `--no-dev`.
+`requirements.txt` solo lista las **dependencias directas** (las de `pyproject.toml`, incluido el grupo dev, porque el CI ejecuta los tests), con las versiones fijadas a las de `uv.lock`, más `-e .` para instalar el paquete. Se lee de un vistazo, y pip resuelve las transitivas al instalar. El bloqueo completo y reproducible está en `uv.lock` (`uv sync`). Al añadir o actualizar una dependencia con `uv add`, se copia su versión de `uv.lock` a `requirements.txt`.
 
 **README del Proyecto II (`v0.2.0`):**
 - Uso de la CLI: `ingest`, `train`, `score`.
@@ -309,7 +303,8 @@ ShotIQ/
 │   ├── processed/                       # shots.csv, shots_scored.csv, player_metrics.csv (no se suben: se regeneran con ingest + score)
 │   └── rejected/                        # invalid_rows.csv
 ├── docs/
-│   └── ARQUITECTURA.md
+│   ├── ARQUITECTURA.md
+│   └── DOCUMENTACION.md                 # documentación completa (el README es la portada)
 ├── models/                              # se sube al repo
 │   ├── xg_model.joblib
 │   └── xg_model.json
@@ -349,7 +344,8 @@ ShotIQ/
 ├── docker-compose.yml           +
 ├── render.yaml                  +
 ├── .env.example
-├── requirements.txt
+├── AI_USAGE.md
+├── requirements.txt                     # dependencias directas (bloqueo completo en uv.lock)
 ├── pyproject.toml
 └── README.md
 ```
